@@ -1,790 +1,280 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="filin_cprt — personal page" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="filin_cprt — все ссылки в одном месте.">
   <title>filin_cprt</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:#f7f5f0;color:#181615;font-family:'Cormorant Garamond',serif;overflow-x:hidden}
-    a{color:inherit}
-    .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-    .topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(247,245,240,.88);border-bottom:1px solid rgba(24,22,21,.08)}
-    .topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px}
-    .brand{font-family:'Space Mono',monospace;text-decoration:none;letter-spacing:.08em;font-size:14px}
-    .nav{display:flex;gap:18px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
-    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;min-height:calc(100vh - 72px);padding:64px 0 48px}
-    .kicker{font-family:'Space Mono',monospace;color:#7a7570;text-transform:uppercase;letter-spacing:.2em;font-size:12px;margin:0 0 18px}
-    h1{font-size:clamp(64px,10vw,132px);line-height:.9;margin:0;font-weight:300;letter-spacing:-.03em}
-    h1 em{color:#ff4b00;font-style:italic;font-weight:600}
-    .lead{max-width:34rem;font-size:22px;line-height:1.75;color:#5f5a55;margin:28px 0 0}
-    .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border:1px solid #181615;border-radius:999px;text-decoration:none;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:.2s ease}
-    .btn.primary{background:#181615;color:#f7f5f0}
-    .btn:hover{transform:translateY(-2px)}
-    .art{
-      border:1px solid rgba(24,22,21,.1);
-      border-radius:28px;
-      padding:24px;
-      min-height:360px;
-      display:grid;
-      place-items:center;
-      background:
-        radial-gradient(circle at center, rgba(255,75,0,.08), transparent 58%),
-        linear-gradient(180deg, rgba(255,75,0,.05), rgba(255,75,0,0));
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --panel: #111111;
+      --panel-hover: #191510;
+      --text: #f2eee5;
+      --muted: #88847d;
+      --line: #45413b;
+      --accent: #ff7138;
+      --shadow: #30251f;
+      --pixel-font: "Press Start 2P", "Courier New", monospace;
     }
-    .weather-card{
-      position:relative;
-      width:min(100%, 460px);
-      min-height:310px;
-      border-radius:24px;
-      overflow:hidden;
-      border:1px solid rgba(24,22,21,.14);
-      background:linear-gradient(180deg,#ffd8a6 0%,#f7c983 45%,#f4b566 100%);
-      box-shadow:0 16px 42px rgba(24,22,21,.14);
-      color:#fffdfa;
-      padding:18px;
-      isolation:isolate;
-    }
-    .weather-card.is-sunny{
-      background:linear-gradient(180deg,#ffd79f 0%,#f6b96b 48%,#f19a4a 100%);
-    }
-    .weather-card.is-cloudy{
-      background:linear-gradient(180deg,#a9b1bc 0%,#7d8896 48%,#697483 100%);
-    }
-    .weather-card.is-rainy{
-      background:linear-gradient(180deg,#6f7f92 0%,#4e5f75 50%,#3c4b5f 100%);
-    }
-    .weather-card.is-windy{
-      background:linear-gradient(180deg,#95a4af 0%,#6d7c89 46%,#5f6e7b 100%);
-    }
-    .weather-card.is-snowy{
-      background:linear-gradient(180deg,#d6e2f0 0%,#b8cadf 44%,#9cb1c9 100%);
-    }
-    .weather-card::after{
-      content:'';
-      position:absolute;
-      inset:0;
-      background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(0,0,0,.08));
-      pointer-events:none;
-      z-index:0;
-    }
-    .weather-icon,.rain,.wind-lines,.snow,.loading-state,.weather-top,.weather-error{
-      position:relative;
-      z-index:1;
-    }
-    .loading-state{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      font-family:'Space Mono',monospace;
-      font-size:11px;
-      letter-spacing:.1em;
-      text-transform:uppercase;
-      background:rgba(255,255,255,.2);
-      border:1px solid rgba(255,255,255,.3);
-      border-radius:999px;
-      padding:7px 10px;
-      backdrop-filter:blur(4px);
-    }
-    .loading-state::before{
-      content:'';
-      width:8px;
-      height:8px;
-      border-radius:50%;
-      background:#fffdfa;
-      box-shadow:0 0 0 4px rgba(255,255,255,.24);
-      animation:pulse 1.2s ease infinite;
-    }
-    .weather-icon{
-      position:absolute;
-      left:16px;
-      top:54px;
-      width:190px;
-      height:130px;
-      pointer-events:none;
-    }
-    .weather-sun{
-      position:absolute;
-      top:20px;
-      left:70px;
-      width:62px;
-      height:62px;
-      border-radius:50%;
-      background:radial-gradient(circle at 30% 30%,#fff7da,#ffe277 52%,#f7b23e 100%);
-      box-shadow:0 0 0 10px rgba(255,228,136,.3),0 0 30px rgba(255,221,123,.45);
-      animation:floatSun 3.4s ease-in-out infinite;
-    }
-    .cloud{
-      position:absolute;
-      border-radius:999px;
-      background:linear-gradient(180deg,rgba(247,250,255,.95),rgba(216,226,236,.92));
-      box-shadow:inset 0 -6px 10px rgba(120,136,153,.25);
-    }
-    .weather-card.is-cloudy .cloud,
-    .weather-card.is-rainy .cloud,
-    .weather-card.is-windy .cloud{
-      background:linear-gradient(180deg,#dbe3ea,#abb8c6);
-      box-shadow:inset 0 -8px 12px rgba(81,93,107,.32);
-    }
-    .cloud::before,.cloud::after{
-      content:'';
-      position:absolute;
-      border-radius:50%;
-      background:inherit;
-    }
-    .cloud.one{top:28px;left:6px;width:140px;height:56px}
-    .cloud.one::before{width:54px;height:54px;left:14px;top:-25px}
-    .cloud.one::after{width:68px;height:68px;left:58px;top:-34px}
-    .cloud.two{top:62px;left:78px;width:112px;height:46px;opacity:.92}
-    .cloud.two::before{width:44px;height:44px;left:10px;top:-21px}
-    .cloud.two::after{width:52px;height:52px;left:48px;top:-25px}
-    .rain,.snow,.wind-lines{
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      overflow:hidden;
-    }
-    .rain{opacity:0}
-    .weather-card.is-rainy .rain{opacity:1}
-    .drop{
-      position:absolute;
-      top:-18px;
-      width:2px;
-      height:16px;
-      border-radius:999px;
-      background:linear-gradient(180deg,rgba(214,236,255,.1),rgba(207,235,255,.95));
-      animation:rainFall 1s linear infinite;
-    }
-    .snow{opacity:0}
-    .weather-card.is-snowy .snow{opacity:1}
-    .flake{
-      position:absolute;
-      top:-12px;
-      width:6px;
-      height:6px;
-      border-radius:50%;
-      background:rgba(255,255,255,.95);
-      box-shadow:0 0 8px rgba(255,255,255,.46);
-      animation:snowFall 6s linear infinite;
-    }
-    .wind-lines{opacity:0}
-    .weather-card.is-windy .wind-lines{opacity:1}
-    .wind-line{
-      position:absolute;
-      left:-30%;
-      width:44%;
-      height:2px;
-      border-radius:999px;
-      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.86));
-      animation:windMove 2.1s ease-in-out infinite;
-    }
-    .wind-line:nth-child(1){top:84px}
-    .wind-line:nth-child(2){top:108px;animation-delay:.25s}
-    .wind-line:nth-child(3){top:132px;animation-delay:.5s}
-    .weather-top{
-      margin-top:170px;
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      align-items:flex-end;
-    }
-    .weather-city{
-      margin:0;
-      font-size:28px;
-      line-height:.98;
-      font-weight:600;
-      text-shadow:0 3px 14px rgba(0,0,0,.24);
-    }
-    .weather-desc{
-      margin:6px 0 0;
-      font-family:'Space Mono',monospace;
-      font-size:11px;
-      letter-spacing:.09em;
-      text-transform:uppercase;
-      opacity:.92;
-    }
-    .weather-temp{
-      margin:0;
-      font-size:56px;
-      line-height:.86;
-      font-weight:700;
-      text-align:right;
-      text-shadow:0 4px 14px rgba(0,0,0,.2);
-    }
-    .weather-meta{
-      margin-top:8px;
-      display:grid;
-      gap:4px;
-      font-family:'Space Mono',monospace;
-      font-size:10px;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      text-align:right;
-      opacity:.95;
-    }
-    .weather-error{
-      margin-top:10px;
-      min-height:14px;
-      font-family:'Space Mono',monospace;
-      font-size:10px;
-      letter-spacing:.06em;
-      text-transform:uppercase;
-      color:#ffe4d3;
-    }
-    .weather-card.has-error{
-      background:linear-gradient(180deg,#86736a 0%,#685a53 50%,#4d433e 100%);
-    }
-    @keyframes pulse{
-      0%,100%{transform:scale(.9);opacity:.8}
-      50%{transform:scale(1.2);opacity:1}
-    }
-    @keyframes floatSun{
-      0%,100%{transform:translateY(0)}
-      50%{transform:translateY(-6px)}
-    }
-    @keyframes rainFall{
-      0%{transform:translateY(0);opacity:0}
-      12%{opacity:1}
-      100%{transform:translateY(190px);opacity:0}
-    }
-    @keyframes snowFall{
-      0%{transform:translateY(0) translateX(0);opacity:0}
-      15%{opacity:1}
-      100%{transform:translateY(190px) translateX(18px);opacity:0}
-    }
-    @keyframes windMove{
-      0%{transform:translateX(0);opacity:0}
-      35%{opacity:1}
-      100%{transform:translateX(300%);opacity:0}
-    }
-    .dart-art{position:relative}
-    .dartboard{
-      position:relative;
-      width:min(100%, 380px);
-      aspect-ratio:1;
-      border-radius:50%;
-      background:
-        radial-gradient(circle at center,
-          #fffdfa 0 8%,
-          #181615 8% 9.5%,
-          #fffdfa 9.5% 18%,
-          #ff4b00 18% 19.5%,
-          #fffdfa 19.5% 30%,
-          #181615 30% 31.5%,
-          #fffdfa 31.5% 42%,
-          #ff4b00 42% 43.5%,
-          #fffdfa 43.5% 100%);
-      border:1px solid rgba(24,22,21,.12);
-      box-shadow:0 18px 50px rgba(24,22,21,.08);
-      overflow:hidden;
-      touch-action:none;
-      user-select:none;
-      -webkit-user-select:none;
-      cursor:crosshair;
-    }
-    .dartboard__ring{
-      position:absolute;
-      border-radius:50%;
-      inset:10%;
-      border:1px dashed rgba(24,22,21,.18);
-      pointer-events:none;
-    }
-    .dartboard__ring--mid{inset:24%}
-    .dartboard__ring--inner{inset:38%}
-    .dartboard__center{
-      position:absolute;
-      left:50%;
-      top:50%;
-      width:16%;
-      aspect-ratio:1;
-      transform:translate(-50%,-50%);
-      border-radius:50%;
-      background:#ff4b00;
-      box-shadow:0 0 0 10px rgba(255,75,0,.12);
-      pointer-events:none;
-    }
-    .dartboard__cross{
-      position:absolute;
-      left:50%;
-      top:50%;
-      background:rgba(24,22,21,.16);
-      pointer-events:none;
-    }
-    .dartboard__cross--v{
-      width:2px;
-      height:100%;
-      transform:translateX(-50%);
-    }
-    .dartboard__cross--h{
-      width:100%;
-      height:2px;
-      transform:translateY(-50%);
-    }
-    .dartboard__hint{
-      position:absolute;
-      left:50%;
-      bottom:16px;
-      transform:translateX(-50%);
-      font-family:'Space Mono',monospace;
-      font-size:11px;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color:#7a7570;
-      background:rgba(255,250,245,.72);
-      padding:8px 10px;
-      border-radius:999px;
-      backdrop-filter:blur(8px);
-      pointer-events:none;
-    }
-    .dart{
-      position:absolute;
-      width:18px;
-      height:84px;
-      transform-origin:50% 72%;
-      pointer-events:none;
-      filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));
-    }
-    .dart__tip{
-      position:absolute;
-      left:50%;
-      top:0;
-      transform:translateX(-50%);
-      width:0;
-      height:0;
-      border-left:6px solid transparent;
-      border-right:6px solid transparent;
-      border-bottom:18px solid #ff4b00;
-    }
-    .dart__shaft{
-      position:absolute;
-      left:50%;
-      top:14px;
-      transform:translateX(-50%);
-      width:6px;
-      height:44px;
-      border-radius:999px;
-      background:linear-gradient(180deg, #ddd, #777);
-    }
-    .dart__fletch{
-      position:absolute;
-      left:50%;
-      bottom:0;
-      transform:translateX(-50%);
-      width:24px;
-      height:22px;
-      border-radius:6px 6px 10px 10px;
-      background:linear-gradient(180deg, rgba(255,75,0,.95), rgba(255,75,0,.65));
-      box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
-    }
-    .dart.is-stuck{animation:dartHit .18s ease-out both}
 
-@keyframes dartHit{
-  0%{transform:translate(-50%, -50%) scale(.78) rotate(var(--dart-rot, 0deg)); opacity:.35}
-  70%{transform:translate(-50%, -50%) scale(1.08) rotate(var(--dart-rot, 0deg)); opacity:1}
-  100%{transform:translate(-50%, -50%) scale(1) rotate(var(--dart-rot, 0deg)); opacity:1}
-}
-    section{border-top:1px solid rgba(24,22,21,.1)}
-    .section{padding:72px 0}
-    .title{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:#ff4b00;margin:0 0 16px;display:flex;gap:12px;align-items:center}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{border:1px solid rgba(24,22,21,.1);border-radius:24px;padding:24px;background:#fffdfa}
-    .card h3{margin:0 0 10px;font-size:32px;font-weight:600;line-height:1.05}
-    .card p{margin:0;color:#5f5a55;font-size:19px;line-height:1.65}
-    .contacts-panel{
-      position:relative;
-      overflow:hidden;
-      border:1px solid rgba(24,22,21,.1);
-      border-radius:28px;
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; background: var(--bg); }
+
+    body {
+      min-width: 280px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 44px 20px;
+      overflow-x: hidden;
+      color: var(--text);
       background:
-        radial-gradient(circle at 12% 18%, rgba(255,75,0,.12), transparent 30%),
-        linear-gradient(135deg, #fffdfa 0%, #f4eee7 100%);
-      padding:24px;
-      isolation:isolate;
+        radial-gradient(ellipse at 50% 34%, rgba(255, 113, 56, .09), transparent 38%),
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 24px 24px, 24px 24px, auto;
+      font-family: "Courier New", monospace;
     }
-    .contacts-panel::before{
-      content:'';
-      position:absolute;
-      inset:0;
-      background:linear-gradient(90deg, rgba(255,253,250,.82), rgba(255,253,250,.34) 52%, rgba(255,253,250,.7));
-      z-index:0;
-      pointer-events:none;
+
+    a { color: inherit; }
+
+    .page {
+      width: min(100%, 440px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 34px;
     }
-    .icon-rain{
-      position:absolute;
-      inset:0;
-      z-index:0;
-      pointer-events:none;
-      color:#ff4b00;
+
+    .identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
     }
-    .rain-icon{
-      position:absolute;
-      top:var(--top);
-      left:calc(100% + 70px);
-      width:var(--size);
-      height:var(--size);
-      color:currentColor;
-      opacity:0;
-      filter:drop-shadow(0 8px 18px rgba(255,75,0,.16));
-      animation:sideIconRain var(--duration) linear infinite;
-      animation-delay:var(--delay);
+
+    .logo {
+      width: 104px;
+      height: 104px;
+      display: block;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 8px 0 rgba(0,0,0,.65));
     }
-    .rain-icon svg{width:100%;height:100%;display:block}
-    .rain-icon:nth-child(1){--top:4%;--size:42px;--duration:14s;--delay:-2s;--drift:190px;--rotate:120deg;--opacity:.25}
-    .rain-icon:nth-child(2){--top:18%;--size:30px;--duration:11s;--delay:-8s;--drift:115px;--rotate:-90deg;--opacity:.2}
-    .rain-icon:nth-child(3){--top:32%;--size:54px;--duration:16s;--delay:-4s;--drift:210px;--rotate:160deg;--opacity:.18}
-    .rain-icon:nth-child(4){--top:46%;--size:34px;--duration:12s;--delay:-10s;--drift:135px;--rotate:-120deg;--opacity:.24}
-    .rain-icon:nth-child(5){--top:58%;--size:48px;--duration:15s;--delay:-6s;--drift:185px;--rotate:100deg;--opacity:.2}
-    .rain-icon:nth-child(6){--top:72%;--size:28px;--duration:10s;--delay:-1s;--drift:90px;--rotate:-70deg;--opacity:.25}
-    .rain-icon:nth-child(7){--top:10%;--size:36px;--duration:13s;--delay:-12s;--drift:150px;--rotate:145deg;--opacity:.16}
-    .rain-icon:nth-child(8){--top:84%;--size:44px;--duration:17s;--delay:-9s;--drift:170px;--rotate:-160deg;--opacity:.17}
-    .rain-icon:nth-child(9){--top:25%;--size:26px;--duration:9s;--delay:-5s;--drift:96px;--rotate:90deg;--opacity:.22}
-    .rain-icon:nth-child(10){--top:64%;--size:58px;--duration:18s;--delay:-14s;--drift:220px;--rotate:-140deg;--opacity:.14}
-    @keyframes sideIconRain{
-      0%{transform:translate3d(0,-60px,0) rotate(0deg);opacity:0}
-      12%{opacity:var(--opacity)}
-      82%{opacity:var(--opacity)}
-      100%{transform:translate3d(-1420px,var(--drift),0) rotate(var(--rotate));opacity:0}
+
+    h1 {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--pixel-font);
+      font-size: clamp(14px, 4vw, 18px);
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: -.08em;
+      text-shadow: 3px 3px 0 #39271e;
     }
-    .links{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px;border:1px solid rgba(24,22,21,.12);border-radius:20px;text-decoration:none;background:rgba(255,253,250,.78);box-shadow:0 10px 28px rgba(24,22,21,.06);backdrop-filter:blur(10px);transition:.2s ease}
-    .link:hover{background:rgba(255,75,0,.08);border-color:rgba(255,75,0,.34);transform:translateY(-2px)}
-    .link__icon{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:#181615;color:#fffdfa;transition:.2s ease}
-    .link:hover .link__icon{background:#ff4b00;transform:rotate(-6deg) scale(1.04)}
-    .link__icon svg{width:24px;height:24px;display:block}
-    .link__text{min-width:0;display:grid;gap:4px}
-    .link strong{font-size:22px;font-weight:600;line-height:1.05}
-    .link__meta{font-family:'Space Mono',monospace;color:#7a7570;font-size:12px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .link__arrow{font-family:'Space Mono',monospace;color:#ff4b00;font-size:18px;line-height:1}
-    .ad-slot{
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:10px;
-      width:100%;
-      margin:28px auto 0;
-      padding:18px 12px 4px;
-      border-top:1px solid rgba(24,22,21,.08);
-      position:relative;
-      z-index:1;
+
+    .links {
+      display: grid;
+      gap: 13px;
     }
-    .ad-label{
-      font-family:'Space Mono',monospace;
-      color:#9a938c;
-      font-size:9px;
-      letter-spacing:.2em;
-      line-height:1;
-      text-transform:uppercase;
+
+    .pixel-link {
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 18px;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 17px;
+      border: 2px solid var(--line);
+      background: var(--panel);
+      box-shadow: 4px 4px 0 var(--shadow);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 110ms steps(2, end), box-shadow 110ms steps(2, end), border-color 110ms linear, background 110ms linear;
+      -webkit-tap-highlight-color: transparent;
     }
-    .ad-frame{
-      width:468px;
-      max-width:100%;
-      min-height:60px;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      overflow:hidden;
+
+    .pixel-link:hover {
+      transform: translate(2px, 2px);
+      border-color: var(--accent);
+      background: var(--panel-hover);
+      box-shadow: 2px 2px 0 var(--accent);
     }
-    .ad-frame iframe{
-      max-width:100%;
-      border:0;
+
+    .pixel-link:active {
+      transform: translate(4px, 4px);
+      box-shadow: none;
     }
-    .muted{color:#7a7570}
-    .notice{border:1px solid rgba(255,75,0,.25);background:rgba(255,75,0,.08);border-radius:20px;padding:22px;font-size:21px;line-height:1.5}
-    .notice strong{display:block;font-size:28px;line-height:1.1;margin-bottom:12px}
-    .tiny{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#7a7570;text-transform:uppercase}
-    footer{padding:28px 0 40px;border-top:1px solid rgba(24,22,21,.1);font-family:'Space Mono',monospace;color:#7a7570;font-size:12px}
-    @media (max-width:900px){
-      .hero,.grid{grid-template-columns:1fr}
-      .art{min-height:280px}
-      .dartboard{width:min(88vw, 360px)}
-      .weather-card{width:min(100%,520px)}
+
+    .pixel-link:focus-visible {
+      outline: 2px dashed var(--accent);
+      outline-offset: 6px;
     }
-    @media (max-width:640px){
-      .topbar .wrap{
-        min-height:auto;
-        display:block;
-        padding-top:8px;
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #514940;
+      background: #1d1a17;
+      color: var(--accent);
+    }
+
+    .icon-box svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .link-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .link-title {
+      overflow: hidden;
+      color: var(--text);
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      line-height: 1.55;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .link-detail {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .04em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 34px 16px; }
+      .page { gap: 28px; }
+      .logo { width: 88px; height: 88px; }
+      .pixel-link { gap: 12px; padding-inline: 12px; }
+      .link-title { font-size: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
       }
-      .brand{
-        display:block;
-        text-align:center;
-        padding:8px 0 6px;
-      }
-      .nav{
-        margin-top:4px;
-        width:100%;
-        display:flex;
-        flex-wrap:nowrap;
-        gap:10px;
-        overflow-x:auto;
-        overflow-y:hidden;
-        -webkit-overflow-scrolling:touch;
-        scrollbar-width:thin;
-        padding:4px 0 10px;
-      }
-      .nav a{
-        flex:0 0 auto;
-        padding:10px 12px;
-        border:1px solid rgba(24,22,21,.14);
-        border-radius:999px;
-        background:#fffdfa;
-      }
-      .hero{padding:42px 0 34px;min-height:auto}
-      .lead{font-size:19px}
-      .card h3{font-size:28px}
-      .card p{font-size:17px}
-      .contacts-panel{padding:16px}
-      .links{grid-template-columns:1fr}
-      .link{padding:16px}
-      .link__meta{font-size:11px}
-      .weather-card{min-height:286px;padding:14px}
-      .weather-icon{left:8px;top:48px;transform:scale(.9);transform-origin:top left}
-      .weather-top{margin-top:152px}
-      .weather-city{font-size:24px}
-      .weather-temp{font-size:46px}
-    }
-    @media (prefers-reduced-motion:reduce){
-      .rain-icon{animation:none;opacity:.12;left:auto;right:18px;transform:rotate(-18deg)}
-      .rain-icon:nth-child(n+4){display:none}
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="#top">filin_cprt</a>
-      <nav class="nav">
-        <a href="#about">Обо мне</a>
-        <a href="/label-guidelines">Регламент</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-    </div>
-  </header>
+  <main class="page">
+    <header class="identity">
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Логотип filin_cprt" shape-rendering="crispEdges">
+        <g fill="#f2eee5">
+          <rect x="4" y="5" width="6" height="5"/>
+          <rect x="22" y="5" width="6" height="5"/>
+          <rect x="2" y="10" width="28" height="15"/>
+          <rect x="5" y="8" width="22" height="19"/>
+          <rect x="8" y="25" width="16" height="3"/>
+          <rect x="11" y="28" width="3" height="2"/>
+          <rect x="18" y="28" width="3" height="2"/>
+        </g>
+        <g fill="#080808">
+          <rect x="7" y="13" width="8" height="8"/>
+          <rect x="17" y="13" width="8" height="8"/>
+          <rect x="5" y="22" width="4" height="3"/>
+          <rect x="23" y="22" width="4" height="3"/>
+        </g>
+        <g fill="#ff7138">
+          <rect x="9" y="15" width="4" height="4"/>
+          <rect x="19" y="15" width="4" height="4"/>
+          <rect x="14" y="20" width="4" height="2"/>
+          <rect x="15" y="22" width="2" height="3"/>
+        </g>
+        <g fill="#f2eee5">
+          <rect x="10" y="14" width="1" height="1"/>
+          <rect x="20" y="14" width="1" height="1"/>
+        </g>
+      </svg>
+      <h1>filin_cprt</h1>
+    </header>
 
-  <main id="top" class="wrap">
-    <section class="hero">
-      <div>
-        <p class="kicker">Персональная страница</p>
-        <h1>filin<em>_cprt</em></h1>
-        <p class="lead">Музыка, разработка и всё о том, чем я занимаюсь в сети Интернет</p>
-        <div class="cta">
-          <a class="btn primary" href="#contacts">Связаться</a>
-        </div>
-      </div>
-      <div class="art" aria-label="Погода по местоположению">
-        <div class="weather-card" id="weatherCard">
-          <div class="loading-state" id="weatherLoading">Определяем город...</div>
-          <div class="weather-icon" id="weatherIcon"></div>
-          <div class="rain" id="rainLayer"></div>
-          <div class="wind-lines" id="windLayer">
-            <div class="wind-line"></div>
-            <div class="wind-line"></div>
-            <div class="wind-line"></div>
-          </div>
-          <div class="snow" id="snowLayer"></div>
-          <div class="weather-top">
-            <div>
-              <p class="weather-city" id="weatherCity">Город не найден</p>
-              <p class="weather-desc" id="weatherDesc">Погода подгружается</p>
-            </div>
-            <div>
-              <p class="weather-temp" id="weatherTemp">--°</p>
-              <div class="weather-meta">
-                <span id="weatherWind">Ветер --</span>
-                <span id="weatherFeels">Ощущается --</span>
-              </div>
-            </div>
-          </div>
-          <div class="weather-error" id="weatherError"></div>
-        </div>
-      </div>
-    </section>
+    <nav class="links" aria-label="Ссылки">
+      <a class="pixel-link" href="https://github.com/filincprt" target="_blank" rel="noopener noreferrer">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h4v2h6V3h4v4h2v8h-2v3h-3v2h-4v-2H9v-3H7v-2H5V7h2V5H5zm4 15v3h2v-3zm6 0v3h2v-3z"/></svg>
+        </span>
+        <span class="link-copy"><span class="link-title">GitHub</span><span class="link-detail">filincprt</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
 
-    <section id="about" class="section">
-      <p class="title"><span>01</span>Обо мне</p>
-      <div class="grid">
-        <article class="card"><h3>Моя музыка</h3><p>lo-fi, атмосферные и экспериментальные биты: от спокойных чилловых треков до более грязного баса и минималистичных вайбов. Музыка короткая, простая, с акцентом на настроение, а не на сложность</p></article>
-        <article class="card"><h3>Мини-лейбл</h3><p>Дистрибьюция для артистов, начинающих свой пусть в мир музыки</p></article>
-        <article class="card"><h3>Разработка</h3><p>Микро-сервисы, личные страницы, нативные Android-приложения. C#, Java/Kotlin, JS (Node.js), Python и пногие другие языки и технологии</p></article>
-      </div>
-    </section>
+      <a class="pixel-link" href="https://t.me/filin_cprt" target="_blank" rel="noopener noreferrer">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 11 22 3l-5 19-6-6-4 3 1-6zm7 1 7 6 3-11z"/></svg>
+        </span>
+        <span class="link-copy"><span class="link-title">Telegram</span><span class="link-detail">@filin_cprt</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
 
-    <section id="contacts" class="section">
-      <p class="title"><span>02</span>Контакты</p>
-      <div class="contacts-panel">
-        <div class="icon-rain" aria-hidden="true">
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 10l-4 4l6 6l4-16l-18 7l4 2l2 6l3-4"/></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 21c2-2-.5-6 3.5-6m0 0c-3 0-7-1-7-5c0-1.445.116-2.89.963-4V3L9 4.283C9.821 4.101 10.81 4 12 4s2.178.1 3 .283L18 3v2.952c.88 1.116 1 2.582 1 4.048c0 4-4 5-7 5m0 0c4 0 1.5 4 3.5 6M3 15c3 0 1.5 4 6 3"/></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4m7.5 8a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0"/></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18.5" height="17" x="2.682" y="3.5" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m2.729 7.59l7.205 4.13a3.96 3.96 0 0 0 3.975 0l7.225-4.13"/></g></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M9.88 18.36a3 3 0 0 1-4.24 0a3 3 0 0 1 0-4.24l2.83-2.83l-1.41-1.41l-2.83 2.83a5.003 5.003 0 0 0 0 7.07c.98.97 2.25 1.46 3.54 1.46s2.56-.49 3.54-1.46l2.83-2.83l-1.41-1.41l-2.83 2.83Zm2.83-14.14L9.88 7.05l1.41 1.41l2.83-2.83a3 3 0 0 1 4.24 0a3 3 0 0 1 0 4.24l-2.83 2.83l1.41 1.41l2.83-2.83a5.003 5.003 0 0 0 0-7.07a5.003 5.003 0 0 0-7.07 0Z"/><path fill="currentColor" d="m16.95 8.46l-.71-.7l-.7-.71l-4.25 4.24l-4.24 4.25l.71.7l.7.71l4.25-4.24z"/></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 10l-4 4l6 6l4-16l-18 7l4 2l2 6l3-4"/></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 21c2-2-.5-6 3.5-6m0 0c-3 0-7-1-7-5c0-1.445.116-2.89.963-4V3L9 4.283C9.821 4.101 10.81 4 12 4s2.178.1 3 .283L18 3v2.952c.88 1.116 1 2.582 1 4.048c0 4-4 5-7 5m0 0c4 0 1.5 4 3.5 6M3 15c3 0 1.5 4 6 3"/></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4m7.5 8a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0"/></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18.5" height="17" x="2.682" y="3.5" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m2.729 7.59l7.205 4.13a3.96 3.96 0 0 0 3.975 0l7.225-4.13"/></g></svg></span>
-          <span class="rain-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M9.88 18.36a3 3 0 0 1-4.24 0a3 3 0 0 1 0-4.24l2.83-2.83l-1.41-1.41l-2.83 2.83a5.003 5.003 0 0 0 0 7.07c.98.97 2.25 1.46 3.54 1.46s2.56-.49 3.54-1.46l2.83-2.83l-1.41-1.41l-2.83 2.83Zm2.83-14.14L9.88 7.05l1.41 1.41l2.83-2.83a3 3 0 0 1 4.24 0a3 3 0 0 1 0 4.24l-2.83 2.83l1.41 1.41l2.83-2.83a5.003 5.003 0 0 0 0-7.07a5.003 5.003 0 0 0-7.07 0Z"/><path fill="currentColor" d="m16.95 8.46l-.71-.7l-.7-.71l-4.25 4.24l-4.24 4.25l.71.7l.7.71l4.25-4.24z"/></svg></span>
-        </div>
-        <div class="links">
-          <a class="link" href="https://github.com/filincprt" target="_blank" rel="noopener noreferrer"><span class="link__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 21c2-2-.5-6 3.5-6m0 0c-3 0-7-1-7-5c0-1.445.116-2.89.963-4V3L9 4.283C9.821 4.101 10.81 4 12 4s2.178.1 3 .283L18 3v2.952c.88 1.116 1 2.582 1 4.048c0 4-4 5-7 5m0 0c4 0 1.5 4 3.5 6M3 15c3 0 1.5 4 6 3"/></svg></span><span class="link__text"><strong>GitHub</strong><span class="link__meta">filincprt</span></span><span class="link__arrow">↗</span></a>
-          <a class="link" href="https://t.me/filin_cprt" target="_blank" rel="noopener noreferrer"><span class="link__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 10l-4 4l6 6l4-16l-18 7l4 2l2 6l3-4"/></svg></span><span class="link__text"><strong>Telegram</strong><span class="link__meta">@filin_cprt</span></span><span class="link__arrow">↗</span></a>
-          <a class="link" href="https://www.instagram.com/filin_cprt/" target="_blank" rel="noopener noreferrer"><span class="link__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4m7.5 8a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0"/></svg></span><span class="link__text"><strong>Instagram</strong><span class="link__meta">@filin_cprt</span></span><span class="link__arrow">↗</span></a>
-          <a class="link" href="mailto:internet@filincprt.ru" target="_blank" rel="noopener noreferrer"><span class="link__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18.5" height="17" x="2.682" y="3.5" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m2.729 7.59l7.205 4.13a3.96 3.96 0 0 0 3.975 0l7.225-4.13"/></g></svg></span><span class="link__text"><strong>Email</strong><span class="link__meta">internet@filincprt.ru</span></span><span class="link__arrow">↗</span></a>
-          <a class="link" href="https://band.link/filincprtlable" target="_blank" rel="noopener noreferrer"><span class="link__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.88 18.36a3 3 0 0 1-4.24 0a3 3 0 0 1 0-4.24l2.83-2.83l-1.41-1.41l-2.83 2.83a5.003 5.003 0 0 0 0 7.07c.98.97 2.25 1.46 3.54 1.46s2.56-.49 3.54-1.46l2.83-2.83l-1.41-1.41l-2.83 2.83Zm2.83-14.14L9.88 7.05l1.41 1.41l2.83-2.83a3 3 0 0 1 4.24 0a3 3 0 0 1 0 4.24l-2.83 2.83l1.41 1.41l2.83-2.83a5.003 5.003 0 0 0 0-7.07a5.003 5.003 0 0 0-7.07 0Z"/><path fill="currentColor" d="m16.95 8.46l-.71-.7l-.7-.71l-4.25 4.24l-4.24 4.25l.71.7l.7.71l4.25-4.24z"/></svg></span><span class="link__text"><strong>BandLink</strong><span class="link__meta">filincprtlable</span></span><span class="link__arrow">↗</span></a>
-        </div>
-      </div>
-    </section>
+      <a class="pixel-link" href="https://www.instagram.com/filin_cprt/" target="_blank" rel="noopener noreferrer">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path fill="currentColor" d="M5 2h14v2h2v2h1v12h-1v2h-2v2H5v-2H3v-2H2V6h1V4h2zm0 4H4v12h1v1h14v-1h1V6h-1V5H5z"/>
+            <path fill="currentColor" d="M12 7h2v1h2v2h1v4h-1v2h-2v1h-4v-1H8v-2H7v-4h1V8h2V7zm0 2h-2v1H9v4h1v1h4v-1h1v-4h-1V9z"/>
+            <rect x="16" y="7" width="2" height="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="link-copy"><span class="link-title">Instagram</span><span class="link-detail">@filin_cprt</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="pixel-link" href="mailto:internet@filincprt.ru">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18v2h1v12h-1v2H3v-2H2V6h1zm1 3v10h1v1h14v-1h1V7h-1v1h-2v2h-2v2h-2v1h-2v-1H9v-2H7V8H5V7z"/></svg>
+        </span>
+        <span class="link-copy"><span class="link-title">Email</span><span class="link-detail">internet@filincprt.ru</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="pixel-link" href="https://band.link/filincprtlable" target="_blank" rel="noopener noreferrer">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h5v2H8v2H6v3H4V7h2V5h2zm6 0h3v2h-3zm3 2h2v2h-2zm2 2h2v5h-2v-3h-2V7zm-9 5h4v2h-4zm-4 2h2v3H6v2H4v-5h2zm2 3h4v2H8zm4 0h3v2h-3zm3-2h2v2h-2zm2-3h2v3h-2z"/></svg>
+        </span>
+        <span class="link-copy"><span class="link-title">BandLink</span><span class="link-detail">filincprtlable</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="pixel-link" href="/label-guidelines">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h10v2h2v2h2v16H5v-2H3V4h2zm1 2H5v14h1v2h11V8h-3V4zm9 1v2h2zM8 10h8v2H8zm0 4h8v2H8z"/></svg>
+        </span>
+        <span class="link-copy"><span class="link-title">Регламент</span><span class="link-detail">Правила лейбла</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
   </main>
-
-  <footer>
-    <div class="wrap">© 2026 filin_cprt</div>
-  </footer>
-
-  <script>
-    // --- WEATHER WIDGET ---
-    const weatherCard = document.getElementById('weatherCard');
-    const weatherLoading = document.getElementById('weatherLoading');
-    const weatherCity = document.getElementById('weatherCity');
-    const weatherDesc = document.getElementById('weatherDesc');
-    const weatherTemp = document.getElementById('weatherTemp');
-    const weatherWind = document.getElementById('weatherWind');
-    const weatherFeels = document.getElementById('weatherFeels');
-    const weatherIcon = document.getElementById('weatherIcon');
-    const weatherError = document.getElementById('weatherError');
-    const rainLayer = document.getElementById('rainLayer');
-    const snowLayer = document.getElementById('snowLayer');
-
-    const weatherCodeMap = {
-      0: { label: 'Ясно', kind: 'sunny', icon: 'sun' },
-      1: { label: 'Преимущественно ясно', kind: 'sunny', icon: 'sun' },
-      2: { label: 'Переменная облачность', kind: 'cloudy', icon: 'cloud' },
-      3: { label: 'Пасмурно', kind: 'cloudy', icon: 'cloud' },
-      45: { label: 'Туман', kind: 'cloudy', icon: 'cloud' },
-      48: { label: 'Изморозь', kind: 'cloudy', icon: 'cloud' },
-      51: { label: 'Морось', kind: 'rainy', icon: 'rain' },
-      53: { label: 'Морось', kind: 'rainy', icon: 'rain' },
-      55: { label: 'Морось', kind: 'rainy', icon: 'rain' },
-      56: { label: 'Ледяная морось', kind: 'rainy', icon: 'rain' },
-      57: { label: 'Ледяная морось', kind: 'rainy', icon: 'rain' },
-      61: { label: 'Дождь', kind: 'rainy', icon: 'rain' },
-      63: { label: 'Дождь', kind: 'rainy', icon: 'rain' },
-      65: { label: 'Сильный дождь', kind: 'rainy', icon: 'rain' },
-      66: { label: 'Ледяной дождь', kind: 'rainy', icon: 'rain' },
-      67: { label: 'Ледяной дождь', kind: 'rainy', icon: 'rain' },
-      71: { label: 'Снег', kind: 'snowy', icon: 'snow' },
-      73: { label: 'Снег', kind: 'snowy', icon: 'snow' },
-      75: { label: 'Сильный снег', kind: 'snowy', icon: 'snow' },
-      77: { label: 'Снежные зерна', kind: 'snowy', icon: 'snow' },
-      80: { label: 'Ливень', kind: 'rainy', icon: 'rain' },
-      81: { label: 'Ливень', kind: 'rainy', icon: 'rain' },
-      82: { label: 'Сильный ливень', kind: 'rainy', icon: 'rain' },
-      85: { label: 'Снегопад', kind: 'snowy', icon: 'snow' },
-      86: { label: 'Сильный снегопад', kind: 'snowy', icon: 'snow' },
-      95: { label: 'Гроза', kind: 'rainy', icon: 'rain' },
-      96: { label: 'Гроза с градом', kind: 'rainy', icon: 'rain' },
-      99: { label: 'Гроза с градом', kind: 'rainy', icon: 'rain' }
-    };
-
-    function buildRain() {
-      rainLayer.innerHTML = '';
-      for (let i = 0; i < 26; i++) {
-        const drop = document.createElement('div');
-        drop.className = 'drop';
-        drop.style.left = `${Math.random() * 100}%`;
-        drop.style.animationDelay = `${Math.random() * 1.2}s`;
-        drop.style.animationDuration = `${0.75 + Math.random() * 0.65}s`;
-        drop.style.opacity = `${0.45 + Math.random() * 0.5}`;
-        rainLayer.appendChild(drop);
-      }
-    }
-
-    function buildSnow() {
-      snowLayer.innerHTML = '';
-      for (let i = 0; i < 24; i++) {
-        const flake = document.createElement('div');
-        flake.className = 'flake';
-        flake.style.left = `${Math.random() * 100}%`;
-        flake.style.animationDelay = `${Math.random() * 3.5}s`;
-        flake.style.animationDuration = `${4.5 + Math.random() * 3.5}s`;
-        flake.style.opacity = `${0.55 + Math.random() * 0.45}`;
-        snowLayer.appendChild(flake);
-      }
-    }
-
-    function setWeatherVisual(kind) {
-      weatherCard.className = `weather-card is-${kind}`;
-      weatherIcon.innerHTML = '';
-      rainLayer.innerHTML = '';
-      snowLayer.innerHTML = '';
-
-      if (kind === 'sunny') {
-        weatherIcon.innerHTML = '<div class="weather-sun"></div>';
-      } else if (kind === 'cloudy') {
-        weatherIcon.innerHTML = '<div class="cloud one"></div><div class="cloud two"></div>';
-      } else if (kind === 'rainy') {
-        weatherIcon.innerHTML = '<div class="cloud one"></div><div class="cloud two"></div>';
-        buildRain();
-      } else if (kind === 'windy') {
-        weatherIcon.innerHTML = '<div class="cloud one"></div><div class="cloud two"></div>';
-      } else if (kind === 'snowy') {
-        weatherIcon.innerHTML = '<div class="cloud one"></div><div class="cloud two"></div>';
-        buildSnow();
-      } else {
-        weatherIcon.innerHTML = '<div class="cloud one"></div>';
-      }
-    }
-
-    async function loadWeather() {
-  try {
-    const locationRes = await fetch('https://get.geojs.io/v1/ip/geo.json', { cache: 'no-store' });
-    const location = await locationRes.json();
-
-    if (!location.latitude || !location.longitude) {
-      throw new Error('Не удалось определить местоположение');
-    }
-
-    const weatherRes = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`,
-      { cache: 'no-store' }
-    );
-    const weather = await weatherRes.json();
-
-    const current = weather.current;
-    if (!current) throw new Error('Погода не пришла');
-
-    const mapped = weatherCodeMap[current.weather_code] || { label: 'Неизвестно', kind: 'cloudy', icon: 'cloud' };
-    const windKind = current.wind_speed_10m >= 35 ? 'windy' : mapped.kind;
-
-    setWeatherVisual(windKind);
-    weatherCity.textContent = location.city || 'Ваше местоположение';
-    weatherTemp.textContent = `${Math.round(current.temperature_2m)}°`;
-    weatherDesc.textContent = mapped.label;
-    weatherWind.textContent = `Ветер ${Math.round(current.wind_speed_10m)} км/ч`;
-    weatherFeels.textContent = `Ощущается ${Math.round(current.apparent_temperature)}°`;
-    weatherLoading.style.display = 'none';
-    weatherCard.classList.remove('has-error');
-  } catch (err) {
-    console.error(err);
-    weatherCard.classList.add('has-error');
-    weatherLoading.textContent = 'Погода недоступна';
-    weatherCity.textContent = 'Город не определён';
-    weatherTemp.textContent = '--°';
-    weatherDesc.textContent = 'Не удалось загрузить данные';
-    weatherWind.textContent = 'Ветер --';
-    weatherFeels.textContent = 'Ощущается --';
-    weatherError.textContent = err.message;
-    setWeatherVisual('cloudy');
-  }
-}
-
-    loadWeather();
-  </script>
 </body>
 </html>
