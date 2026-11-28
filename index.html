@@ -80,7 +80,7 @@
 
     .dreamscape {
       position: fixed;
-      z-index: -1;
+      z-index: 0;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
@@ -128,38 +128,6 @@
     .cloud.two { right: -100px; bottom: 24%; transform: rotate(-12deg) scale(1.45); }
     .cloud.three { left: 18%; bottom: 8%; transform: rotate(4deg) scale(.8); opacity: .3; }
 
-    .stairway {
-      position: absolute;
-      left: max(3%, calc((100vw - 1320px) / 2));
-      bottom: 7%;
-      width: 250px;
-      height: 220px;
-      opacity: .44;
-      transform: rotate(-12deg);
-      filter: drop-shadow(0 0 20px rgba(191, 170, 223, .18));
-    }
-
-    .stairway i {
-      position: absolute;
-      display: block;
-      left: calc(var(--step) * 17px);
-      bottom: calc(var(--step) * 23px);
-      width: calc(122px - var(--step) * 6px);
-      height: 19px;
-      border: 1px solid rgba(222, 207, 238, .36);
-      background: linear-gradient(180deg, rgba(224, 207, 238, .34), rgba(112, 93, 145, .16));
-      box-shadow: 0 7px 18px rgba(4, 3, 10, .22), inset 0 1px rgba(255,255,255,.2);
-      transform: skewY(-22deg) rotate(-7deg);
-      clip-path: polygon(0 0, 84% 0, 100% 48%, 16% 48%);
-    }
-
-    .stairway i::after {
-      content: "";
-      position: absolute;
-      inset: 7px 8px 0 10px;
-      background: linear-gradient(90deg, rgba(238, 222, 247, .16), transparent);
-    }
-
     .stars {
       position: absolute;
       inset: 0;
@@ -174,16 +142,25 @@
         radial-gradient(1px 1px at 8% 78%, rgba(245,232,241,.7) 50%, transparent 60%);
     }
 
+    .sparkle-layer {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+    }
+
     .sparkle {
       position: absolute;
       left: var(--x);
       top: var(--y);
       width: var(--size, 10px);
       aspect-ratio: 1;
-      opacity: .2;
-      background: #f7eafd;
+      opacity: .28;
+      background: #fff4ff;
       clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
-      filter: drop-shadow(0 0 5px rgba(235, 213, 250, .85)) drop-shadow(0 0 14px rgba(189, 163, 225, .5));
+      filter: drop-shadow(0 0 7px rgba(245, 224, 255, .95)) drop-shadow(0 0 18px rgba(207, 178, 246, .8));
+      mix-blend-mode: screen;
+      will-change: transform, opacity, filter;
       animation: twinkle var(--duration, 3.8s) ease-in-out var(--delay, 0s) infinite;
     }
 
@@ -195,13 +172,14 @@
 
     .shooting-star {
       position: absolute;
+      z-index: 3;
       top: 19%;
       left: -100px;
-      width: 76px;
-      height: 1px;
+      width: 112px;
+      height: 2px;
       opacity: 0;
-      background: linear-gradient(90deg, transparent, rgba(248, 229, 255, .9), transparent);
-      box-shadow: 0 0 8px rgba(225, 203, 246, .8);
+      background: linear-gradient(90deg, transparent, rgba(248, 229, 255, .95) 65%, #fff 100%);
+      box-shadow: 0 0 5px rgba(255, 242, 255, .95), 0 0 16px rgba(225, 203, 246, .95), 0 0 28px rgba(196, 173, 235, .5);
       transform: rotate(25deg);
       animation: shooting 17s ease-in-out 4s infinite;
     }
@@ -380,8 +358,7 @@
     }
 
     @media (max-width: 640px) {
-      .stairway { left: -64px; bottom: 2%; opacity: .23; transform: scale(.72) rotate(-12deg); transform-origin: bottom left; }
-      .moon { opacity: .48; }
+        .moon { opacity: .48; }
     }
 
     @media (max-width: 380px) {
@@ -395,8 +372,16 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
-      .sparkle { opacity: .55; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .sparkle {
+        animation: twinkle-soft 5.5s ease-in-out var(--delay, 0s) infinite !important;
+      }
+      .shooting-star { display: none; }
+    }
+
+    @keyframes twinkle-soft {
+      0%, 100% { opacity: .2; filter: drop-shadow(0 0 2px rgba(235, 213, 250, .3)); }
+      50% { opacity: .92; filter: drop-shadow(0 0 9px rgba(245, 224, 255, .95)) drop-shadow(0 0 20px rgba(207, 178, 246, .75)); }
     }
   </style>
 </head>
@@ -422,15 +407,6 @@
     <div class="cloud one"></div>
     <div class="cloud two"></div>
     <div class="cloud three"></div>
-    <div class="stairway">
-      <i style="--step:0"></i>
-      <i style="--step:1"></i>
-      <i style="--step:2"></i>
-      <i style="--step:3"></i>
-      <i style="--step:4"></i>
-      <i style="--step:5"></i>
-      <i style="--step:6"></i>
-    </div>
   </div>
 
   <main class="page">
