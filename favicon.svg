@@ -1,21 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#f7f5f0"/>
-  <circle cx="64" cy="70" r="28" fill="#181615"/>
-
-  <!-- глаза -->
-  <circle cx="50" cy="60" r="12" fill="#fff"/>
-  <circle cx="78" cy="60" r="12" fill="#fff"/>
-  <circle cx="50" cy="60" r="5" fill="#000"/>
-  <circle cx="78" cy="60" r="5" fill="#000"/>
-
-  <!-- блик -->
-  <circle cx="52" cy="58" r="2" fill="#fff"/>
-  <circle cx="80" cy="58" r="2" fill="#fff"/>
-
-  <!-- клюв -->
-  <path d="M64 70l-8 10h16z" fill="#ff4b00"/>
-
-  <!-- ушки -->
-  <path d="M40 40l10-12" stroke="#ccc" stroke-width="4"/>
-  <path d="M88 40l-10-12" stroke="#ccc" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#171421"/>
+  <g shape-rendering="crispEdges">
+    <path fill="#d9c9e8" d="M12 12h8V5h7v8h10V5h7v7h8v9h5v25h-7v7H43v5H21v-5H14v-7H7V21h5z"/>
+    <path fill="#9e8caf" d="M12 24h7v-7h8v7h10v-7h8v7h7v22h-7v7H19v-7h-7z"/>
+    <path fill="#766a8b" d="M8 28h8v14h-8zm40 0h8v14h-8zM17 49h30v5H17z"/>
+    <path fill="#e8d9e8" d="M16 20h8v-5h5v6h-5v5h-8zm24 1v-6h5v5h7v6h-7v-5z"/>
+    <path fill="#f2e7db" d="M15 27h15v14H15zm19 0h15v14H34z"/>
+    <path fill="#332d43" d="M18 29h9v10h-9zm19 0h9v10h-9z"/>
+    <path fill="#c6a9d8" d="M20 30h5v6h-5zm19 0h5v6h-5z"/>
+    <path fill="#171522" d="M21 31h3v4h-3zm19 0h3v4h-3z"/>
+    <path fill="#fff3e8" d="M21 30h2v2h-2zm19 0h2v2h-2z"/>
+    <path fill="#d7a9b9" d="M29 40h6v4h-6z"/>
+    <path fill="#f0c99d" d="M32 40l-5 7h10z"/>
+    <path fill="#b9a7ca" d="M14 37h5v10h-5zm31 0h5v10h-5z"/>
+    <path fill="#e8c5d6" d="M23 51h6v3h-6zm12 0h6v3h-6z"/>
+    <path fill="#f1dfd0" d="M10 19h3v3h-3zm41 0h3v3h-3z"/>
+  </g>
 </svg>
