@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="filin_cprt — все ссылки в одном месте.">
+  <meta name="theme-color" content="#11101a">
+  <meta name="description" content="filin_cprt — ссылки и контакты.">
   <title>filin_cprt</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080808;
-      --panel: #111111;
-      --panel-hover: #191510;
-      --text: #f2eee5;
-      --muted: #88847d;
-      --line: #45413b;
-      --accent: #ff7138;
-      --shadow: #30251f;
-      --pixel-font: "Press Start 2P", "Courier New", monospace;
+      --night: #11101a;
+      --ink: #1b1928;
+      --lavender: #c9bde8;
+      --pink: #e8b6c8;
+      --cream: #f0e9df;
+      --muted: #aaa1b7;
+      --glow: rgba(192, 174, 231, .28);
+      --pixel: "Press Start 2P", "Courier New", monospace;
+      --serif: "Cormorant Garamond", Georgia, serif;
     }
 
     * { box-sizing: border-box; }
 
-    html { min-height: 100%; background: var(--bg); }
+    html {
+      min-height: 100%;
+      background: var(--night);
+    }
 
     body {
       min-width: 280px;
@@ -36,22 +39,146 @@
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 44px 20px;
+      padding: 46px 20px;
       overflow-x: hidden;
-      color: var(--text);
+      isolation: isolate;
+      color: var(--cream);
       background:
-        radial-gradient(ellipse at 50% 34%, rgba(255, 113, 56, .09), transparent 38%),
-        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
-        var(--bg);
-      background-size: auto, 24px 24px, 24px 24px, auto;
-      font-family: "Courier New", monospace;
+        radial-gradient(ellipse at 50% 25%, rgba(147, 131, 190, .23), transparent 38%),
+        radial-gradient(ellipse at 78% 72%, rgba(181, 120, 157, .14), transparent 36%),
+        linear-gradient(160deg, #0d0d16 0%, #171421 52%, #100f19 100%);
+      font-family: var(--serif);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: auto 0 0;
+      height: 23vh;
+      pointer-events: none;
+      opacity: .28;
+      background:
+        linear-gradient(180deg, transparent, rgba(20, 17, 31, .75)),
+        repeating-linear-gradient(90deg, transparent 0 56px, rgba(208, 194, 225, .055) 57px 58px),
+        repeating-linear-gradient(0deg, transparent 0 34px, rgba(208, 194, 225, .06) 35px 36px);
+      mask-image: linear-gradient(transparent, black);
     }
 
     a { color: inherit; }
 
+    .dreamscape {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .moon {
+      position: absolute;
+      top: 8%;
+      right: max(8%, calc((100vw - 1200px) / 2));
+      width: clamp(100px, 16vw, 190px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 30%, rgba(255,255,255,.82), transparent 3%),
+        radial-gradient(circle at 68% 63%, rgba(136,119,164,.16) 0 7%, transparent 8%),
+        radial-gradient(circle at 40% 72%, rgba(136,119,164,.12) 0 10%, transparent 11%),
+        radial-gradient(circle at 35% 30%, #f1dce5, #c9bddc 62%, #9d91b9);
+      box-shadow:
+        0 0 35px rgba(203, 185, 225, .18),
+        0 0 100px rgba(184, 160, 215, .14),
+        inset -14px -12px 30px rgba(79, 68, 109, .19);
+      opacity: .64;
+      filter: blur(.3px);
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border: 1px solid rgba(226, 211, 237, .12);
+      border-radius: 50%;
+    }
+
+    .cloud {
+      position: absolute;
+      width: 280px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(214, 194, 226, .18), rgba(151, 137, 183, .035));
+      filter: blur(25px);
+      opacity: .58;
+    }
+
+    .cloud.one { top: 22%; left: -90px; transform: rotate(9deg) scale(1.2); }
+    .cloud.two { right: -100px; bottom: 24%; transform: rotate(-12deg) scale(1.45); }
+    .cloud.three { left: 18%; bottom: 8%; transform: rotate(4deg) scale(.8); opacity: .3; }
+
+    .portal {
+      position: absolute;
+      left: max(5%, calc((100vw - 1320px) / 2));
+      bottom: 10%;
+      width: clamp(54px, 8vw, 108px);
+      height: clamp(112px, 18vw, 220px);
+      border: 2px solid rgba(208, 194, 231, .12);
+      border-bottom: 0;
+      box-shadow: 0 0 28px rgba(190, 166, 225, .12), inset 0 0 26px rgba(190, 166, 225, .08);
+      opacity: .56;
+      transform: perspective(280px) rotateY(8deg);
+    }
+
+    .portal::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(224, 204, 229, .18);
+      background: linear-gradient(180deg, rgba(194, 172, 219, .10), rgba(147, 129, 184, .015));
+    }
+
+    .portal::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -18px;
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(198, 180, 218, .12), transparent);
+      transform: skewY(-20deg);
+      transform-origin: top left;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      opacity: .62;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(245,232,241,.85) 50%, transparent 60%),
+        radial-gradient(1px 1px at 28% 42%, rgba(215,204,236,.9) 50%, transparent 60%),
+        radial-gradient(2px 2px at 74% 26%, rgba(245,232,241,.75) 50%, transparent 60%),
+        radial-gradient(1px 1px at 89% 57%, rgba(215,204,236,.9) 50%, transparent 60%),
+        radial-gradient(1px 1px at 57% 13%, rgba(245,232,241,.8) 50%, transparent 60%),
+        radial-gradient(2px 2px at 42% 72%, rgba(215,204,236,.55) 50%, transparent 60%),
+        radial-gradient(1px 1px at 8% 78%, rgba(245,232,241,.7) 50%, transparent 60%);
+    }
+
     .page {
-      width: min(100%, 440px);
+      position: relative;
+      z-index: 1;
+      width: min(100%, 430px);
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -62,27 +189,52 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 15px;
       text-align: center;
     }
 
+    .logo-wrap {
+      width: 128px;
+      height: 128px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(208, 190, 231, .18), rgba(208, 190, 231, .025) 65%, transparent 70%);
+      filter: drop-shadow(0 0 22px rgba(184, 163, 218, .18));
+    }
+
+    .logo-wrap::before,
+    .logo-wrap::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #e8cbdc;
+      box-shadow: 0 0 12px rgba(232, 203, 220, .8);
+      opacity: .78;
+    }
+
+    .logo-wrap::before { top: 7px; right: 12px; }
+    .logo-wrap::after { bottom: 14px; left: 8px; }
+
     .logo {
-      width: 104px;
-      height: 104px;
+      width: 106px;
+      height: 106px;
       display: block;
       image-rendering: pixelated;
-      filter: drop-shadow(0 8px 0 rgba(0,0,0,.65));
+      shape-rendering: crispEdges;
     }
 
     h1 {
       margin: 0;
-      color: var(--text);
-      font-family: var(--pixel-font);
-      font-size: clamp(14px, 4vw, 18px);
-      font-weight: 400;
-      line-height: 1.7;
-      letter-spacing: -.08em;
-      text-shadow: 3px 3px 0 #39271e;
+      color: #eee4ed;
+      font-family: var(--serif);
+      font-size: clamp(33px, 8vw, 42px);
+      font-weight: 500;
+      letter-spacing: .045em;
+      line-height: 1;
+      text-shadow: 0 0 24px rgba(211, 184, 224, .3);
     }
 
     .links {
@@ -92,45 +244,56 @@
 
     .pixel-link {
       min-height: 72px;
+      position: relative;
       display: grid;
-      grid-template-columns: 42px minmax(0, 1fr) 18px;
+      grid-template-columns: 44px minmax(0, 1fr) 18px;
       align-items: center;
       gap: 16px;
       padding: 12px 17px;
-      border: 2px solid var(--line);
-      background: var(--panel);
-      box-shadow: 4px 4px 0 var(--shadow);
-      color: var(--text);
+      border: 1px solid rgba(212, 199, 224, .29);
+      background:
+        linear-gradient(105deg, rgba(49, 43, 65, .72), rgba(31, 29, 45, .68));
+      box-shadow:
+        4px 4px 0 rgba(98, 80, 119, .34),
+        0 9px 28px rgba(4, 3, 10, .22),
+        inset 0 0 22px rgba(217, 193, 225, .025);
+      backdrop-filter: blur(10px);
+      color: var(--cream);
       text-decoration: none;
-      transition: transform 110ms steps(2, end), box-shadow 110ms steps(2, end), border-color 110ms linear, background 110ms linear;
+      transition: transform 140ms steps(3, end), box-shadow 140ms steps(3, end), border-color 140ms linear, background 140ms linear;
       -webkit-tap-highlight-color: transparent;
+      clip-path: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px));
     }
 
     .pixel-link:hover {
       transform: translate(2px, 2px);
-      border-color: var(--accent);
-      background: var(--panel-hover);
-      box-shadow: 2px 2px 0 var(--accent);
+      border-color: rgba(231, 197, 221, .72);
+      background: linear-gradient(105deg, rgba(76, 62, 91, .86), rgba(52, 43, 70, .83));
+      box-shadow:
+        2px 2px 0 rgba(216, 179, 218, .62),
+        0 0 24px rgba(195, 164, 221, .15),
+        inset 0 0 25px rgba(225, 203, 231, .08);
     }
 
     .pixel-link:active {
       transform: translate(4px, 4px);
-      box-shadow: none;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
     }
 
     .pixel-link:focus-visible {
-      outline: 2px dashed var(--accent);
+      outline: 2px dashed #e8c8dd;
       outline-offset: 6px;
     }
 
     .icon-box {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       display: grid;
       place-items: center;
-      border: 1px solid #514940;
-      background: #1d1a17;
-      color: var(--accent);
+      border: 1px solid rgba(220, 202, 230, .27);
+      background: rgba(211, 190, 228, .08);
+      color: #e7c7dc;
+      box-shadow: inset 0 0 16px rgba(211, 190, 228, .06);
     }
 
     .icon-box svg {
@@ -149,8 +312,8 @@
 
     .link-title {
       overflow: hidden;
-      color: var(--text);
-      font-family: var(--pixel-font);
+      color: #f0e7ee;
+      font-family: var(--pixel);
       font-size: 9px;
       line-height: 1.55;
       text-overflow: ellipsis;
@@ -159,66 +322,70 @@
 
     .link-detail {
       overflow: hidden;
-      color: var(--muted);
+      color: #b6aabd;
+      font-family: "Courier New", monospace;
       font-size: 12px;
-      letter-spacing: .04em;
+      letter-spacing: .035em;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .arrow {
-      color: var(--accent);
-      font-family: var(--pixel-font);
-      font-size: 12px;
+      color: #e5bdd7;
+      font-family: var(--pixel);
+      font-size: 11px;
       text-align: right;
+      text-shadow: 0 0 12px rgba(229, 189, 215, .55);
     }
 
     @media (max-width: 380px) {
       body { padding: 34px 16px; }
       .page { gap: 28px; }
-      .logo { width: 88px; height: 88px; }
+      .logo-wrap { width: 112px; height: 112px; }
+      .logo { width: 94px; height: 94px; }
       .pixel-link { gap: 12px; padding-inline: 12px; }
       .link-title { font-size: 8px; }
+      .moon { right: 3%; top: 5%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
+  <div class="dreamscape" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+    <div class="cloud three"></div>
+    <div class="portal"></div>
+  </div>
+
   <main class="page">
     <header class="identity">
-      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Логотип filin_cprt" shape-rendering="crispEdges">
-        <g fill="#f2eee5">
-          <rect x="4" y="5" width="6" height="5"/>
-          <rect x="22" y="5" width="6" height="5"/>
-          <rect x="2" y="10" width="28" height="15"/>
-          <rect x="5" y="8" width="22" height="19"/>
-          <rect x="8" y="25" width="16" height="3"/>
-          <rect x="11" y="28" width="3" height="2"/>
-          <rect x="18" y="28" width="3" height="2"/>
-        </g>
-        <g fill="#080808">
-          <rect x="7" y="13" width="8" height="8"/>
-          <rect x="17" y="13" width="8" height="8"/>
-          <rect x="5" y="22" width="4" height="3"/>
-          <rect x="23" y="22" width="4" height="3"/>
-        </g>
-        <g fill="#ff7138">
-          <rect x="9" y="15" width="4" height="4"/>
-          <rect x="19" y="15" width="4" height="4"/>
-          <rect x="14" y="20" width="4" height="2"/>
-          <rect x="15" y="22" width="2" height="3"/>
-        </g>
-        <g fill="#f2eee5">
-          <rect x="10" y="14" width="1" height="1"/>
-          <rect x="20" y="14" width="1" height="1"/>
-        </g>
-      </svg>
+      <div class="logo-wrap">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Пиксельная сова">
+          <g shape-rendering="crispEdges">
+            <path fill="#d9c9e8" d="M12 12h8V5h7v8h10V5h7v7h8v9h5v25h-7v7H43v5H21v-5H14v-7H7V21h5z"/>
+            <path fill="#9e8caf" d="M12 24h7v-7h8v7h10v-7h8v7h7v22h-7v7H19v-7h-7z"/>
+            <path fill="#766a8b" d="M8 28h8v14h-8zm40 0h8v14h-8zM17 49h30v5H17z"/>
+            <path fill="#e8d9e8" d="M16 20h8v-5h5v6h-5v5h-8zm24 1v-6h5v5h7v6h-7v-5z"/>
+            <path fill="#f2e7db" d="M15 27h15v14H15zm19 0h15v14H34z"/>
+            <path fill="#332d43" d="M18 29h9v10h-9zm19 0h9v10h-9z"/>
+            <path fill="#c6a9d8" d="M20 30h5v6h-5zm19 0h5v6h-5z"/>
+            <path fill="#171522" d="M21 31h3v4h-3zm19 0h3v4h-3z"/>
+            <path fill="#fff3e8" d="M21 30h2v2h-2zm19 0h2v2h-2z"/>
+            <path fill="#d7a9b9" d="M29 40h6v4h-6z"/>
+            <path fill="#f0c99d" d="M32 40l-5 7h10z"/>
+            <path fill="#b9a7ca" d="M14 37h5v10h-5zm31 0h5v10h-5z"/>
+            <path fill="#e8c5d6" d="M23 51h6v3h-6zm12 0h6v3h-6z"/>
+            <path fill="#f1dfd0" d="M10 19h3v3h-3zm41 0h3v3h-3z"/>
+            <path fill="#d9c9e8" d="M5 11h3v3H5zm50 8h3v3h-3zM47 8h3v3h-3z"/>
+          </g>
+        </svg>
+      </div>
       <h1>filin_cprt</h1>
     </header>
 
@@ -256,22 +423,6 @@
           <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18v2h1v12h-1v2H3v-2H2V6h1zm1 3v10h1v1h14v-1h1V7h-1v1h-2v2h-2v2h-2v1h-2v-1H9v-2H7V8H5V7z"/></svg>
         </span>
         <span class="link-copy"><span class="link-title">Email</span><span class="link-detail">internet@filincprt.ru</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="pixel-link" href="https://band.link/filincprtlable" target="_blank" rel="noopener noreferrer">
-        <span class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h5v2H8v2H6v3H4V7h2V5h2zm6 0h3v2h-3zm3 2h2v2h-2zm2 2h2v5h-2v-3h-2V7zm-9 5h4v2h-4zm-4 2h2v3H6v2H4v-5h2zm2 3h4v2H8zm4 0h3v2h-3zm3-2h2v2h-2zm2-3h2v3h-2z"/></svg>
-        </span>
-        <span class="link-copy"><span class="link-title">BandLink</span><span class="link-detail">filincprtlable</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="pixel-link" href="/label-guidelines">
-        <span class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h10v2h2v2h2v16H5v-2H3V4h2zm1 2H5v14h1v2h11V8h-3V4zm9 1v2h2zM8 10h8v2H8zm0 4h8v2H8z"/></svg>
-        </span>
-        <span class="link-copy"><span class="link-title">Регламент</span><span class="link-detail">Правила лейбла</span></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
     </nav>
