@@ -138,83 +138,302 @@
       .lead{font-size:19px}
       .title{font-size:26px}
     }
+  
+    /* Clean white catalog layout */
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: #fff;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, select { font: inherit; }
+    .page-head {
+      max-width: 1700px; margin: 0 auto; padding: 24px 48px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .page-head h1 {
+      margin: 0; font-size: clamp(30px, 3.2vw, 44px);
+      line-height: 1.12; font-weight: 800; letter-spacing: -.035em;
+    }
+    .home-link { color: #777; font-size: 14px; text-decoration: none; white-space: nowrap; }
+    .home-link:hover { color: #111; }
+
+    .catalog-shell {
+      width: 100%; max-width: 1700px; margin: 44px auto 0; padding: 0 48px;
+      display: grid; grid-template-columns: 292px minmax(0, 1fr);
+      gap: 44px; align-items: start;
+    }
+    .sidebar { min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 20px; }
+    .filter-block { display: grid; gap: 9px; }
+    .filter-block label { color: #171717; font-size: 15px; line-height: 1.3; font-weight: 700; }
+    .field-select, .sort-select {
+      width: 100%; min-width: 0; height: 46px; padding: 0 40px 0 15px;
+      border: 0; border-radius: 10px; outline: none; appearance: none;
+      color: #252525; background-color: #f1f1f1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23111' d='M1 1l5 6 5-6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 15px center;
+      font-size: 15px; cursor: pointer;
+    }
+    .field-select:focus, .sort-select:focus { box-shadow: 0 0 0 2px rgba(255,106,0,.28); }
+    .sidebar-button {
+      width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 10px;
+      background: #f1f1f1; color: #171717; text-align: left; font-size: 15px;
+      font-weight: 700; cursor: pointer; transition: background .16s ease, transform .16s ease;
+    }
+    .sidebar-button:hover { background: #e8e8e8; transform: translateY(-1px); }
+    .sidebar-meta { padding-top: 8px; color: #777; font-size: 13px; line-height: 1.5; }
+    .sidebar-meta strong { display: block; margin-top: 2px; color: #222; font-size: 19px; font-weight: 700; }
+
+    .catalog-main { min-width: 0; }
+    .catalog-toolbar {
+      min-height: 78px; margin-bottom: 26px; display: flex;
+      align-items: flex-start; justify-content: space-between; gap: 22px;
+    }
+    .type-tabs { min-width: 0; display: flex; align-items: stretch; gap: clamp(22px, 4vw, 48px); }
+    .type-tab {
+      position: relative; display: flex; align-items: flex-start; justify-content: flex-start;
+      min-width: 0; padding: 4px 0 17px; border: 0; border-bottom: 3px solid transparent;
+      background: transparent; color: #777; font-size: 25px; line-height: 1.15;
+      font-weight: 700; letter-spacing: -.025em; cursor: pointer; white-space: nowrap;
+      transition: color .16s ease, border-color .16s ease;
+    }
+    .type-tab:hover { color: #222; }
+    .type-tab.active { color: #111; border-bottom-color: #ff6a00; }
+    .sort-control { flex: 0 0 180px; }
+    .sort-select { height: 46px; font-weight: 600; }
+
+    .grid { margin-top: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 10px; }
+    .card {
+      position: relative; min-width: 0; display: block; overflow: visible;
+      border: 0; border-radius: 0; background: transparent; box-shadow: none;
+      cursor: pointer; transition: transform .18s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .poster {
+      display: block; width: 100%; height: auto; aspect-ratio: 2 / 3;
+      object-fit: cover; background: #ededed;
+    }
+    .body { min-width: 0; padding: 9px 0 4px; display: grid; gap: 5px; }
+    .title-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+    .title {
+      max-width: 100%; margin: 0; overflow-wrap: anywhere; color: #111;
+      font-size: 16px; line-height: 1.22; font-weight: 700; letter-spacing: -.01em;
+    }
+    .year {
+      margin: 0; color: #777; font-size: 14px; line-height: 1.25; font-weight: 400;
+      letter-spacing: 0; text-transform: none; white-space: normal;
+    }
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
+    .chip-type {
+      display: inline-block; padding: 0; border: 0; border-radius: 0; background: transparent;
+      color: #777; font-size: 12px; line-height: 1.3; font-weight: 400;
+      letter-spacing: 0; text-transform: none;
+    }
+    .chip {
+      padding: 3px 7px; border: 0; border-radius: 5px; background: #f2f2f2;
+      color: #666; font-size: 10px; line-height: 1.25; letter-spacing: 0; text-transform: none;
+    }
+    .rating-badge {
+      position: absolute; z-index: 12; top: 9px; left: 9px; display: inline-flex;
+      align-items: center; gap: 4px; min-height: 31px; padding: 4px 11px;
+      border-radius: 999px; color: #fff; font-size: 18px; line-height: 1;
+      font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.12); pointer-events: none;
+    }
+    .rating-badge.high { background: #35ad4b; }
+    .rating-badge.low { background: #8b8b8b; }
+    .rating-badge span:first-child { font-size: 16px; }
+
+    .status-strip {
+      position: absolute; z-index: 11; top: 9px; right: 9px; left: auto;
+      width: auto; max-width: calc(100% - 86px); height: 25px; padding: 0 9px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border: 0; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      font-size: 10px; line-height: 1; font-weight: 700; letter-spacing: 0;
+      text-overflow: ellipsis; white-space: nowrap; text-transform: none;
+    }
+    .status-strip.will_watch { background: rgba(245,245,245,.96); color: #444; }
+    .status-strip.watching { background: #ff8a28; color: #fff; }
+    .status-strip.dropped { background: #c83d3d; color: #fff; }
+    .status-strip.watched { background: #0c8b50; color: #fff; }
+
+    .comment-toggle {
+      justify-self: start; margin-top: 4px; padding: 5px 8px; border: 1px solid #e8e8e8;
+      border-radius: 7px; background: #fafafa; color: #555; font-size: 11px;
+      line-height: 1.2; cursor: pointer; transition: background .16s ease;
+    }
+    .comment-toggle:hover { background: #f0f0f0; }
+    .comment-toggle.empty { cursor: default; opacity: .58; }
+    .comment-toggle:not(.empty) { background: #fff; border-color: #dedede; }
+    .comment-toggle:not(.empty)::before { content: '💬'; margin-right: 5px; display: inline-block; }
+    .comment-toggle:not(.empty)::after { content: none; }
+
+    .comment-layer {
+      position: absolute; z-index: 20; inset: 0; display: none; align-items: center;
+      justify-content: center; padding: 18px; border-radius: 8px;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+    }
+    .comment-layer.open { display: flex; }
+    .comment-box {
+      position: relative; max-width: 90%; padding: 22px 18px 16px;
+      border: 1px solid #e7e7e7; border-radius: 12px; background: #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,.1); text-align: center;
+    }
+    .comment-close, .overview-close {
+      position: absolute; top: 8px; right: 8px; width: 29px; height: 29px;
+      border: 1px solid #e6e6e6; border-radius: 50%; background: #fff; color: #222;
+      cursor: pointer; font-size: 17px; line-height: 1;
+    }
+    .comment-overlay-text { margin: 0; padding-top: 12px; color: #222; font-size: 16px; line-height: 1.5; }
+    .comment-overlay-text.empty { color: #777; }
+    .info-badge {
+      position: absolute; z-index: 25; right: 8px; bottom: 8px; width: 29px; height: 29px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,.75); border-radius: 50%;
+      background: rgba(0,0,0,.48); color: #fff; font-size: 13px; cursor: pointer;
+    }
+    .info-badge:hover { background: rgba(0,0,0,.68); }
+    .overview-layer {
+      position: absolute; z-index: 30; inset: 0; display: none; flex-direction: column;
+      overflow: hidden; border-radius: 8px; background: rgba(255,255,255,.98);
+      backdrop-filter: blur(3px);
+    }
+    .overview-layer.open { display: flex; }
+    .overview-box {
+      position: relative; width: 100%; height: 100%; padding: 42px 14px 14px;
+      display: flex; flex-direction: column;
+    }
+    .overview-content { flex: 1; overflow: auto; padding-right: 6px; color: #222; font-size: 14px; line-height: 1.55; }
+    .overview-content p { margin: 0 0 12px; }
+
+    .loader { margin: 8px 0 14px; color: #777; font-size: 13px; }
+    .error, .empty {
+      margin-top: 12px; padding: 15px 16px; border: 1px solid #f1d0c0;
+      border-radius: 10px; background: #fff8f4; color: #8a2d04; font-size: 14px; line-height: 1.45;
+    }
+    .table-wrap { margin-top: 6px; overflow: auto; border: 1px solid #ececec; border-radius: 10px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid #ededed; vertical-align: top; text-align: left; }
+    th { position: sticky; top: 0; background: #f6f6f6; color: #777; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    td { color: #242424; font-size: 14px; line-height: 1.4; }
+    .table-poster { width: 52px; height: 76px; object-fit: cover; border: 1px solid #eee; background: #f0f0f0; }
+    .table-title { margin: 0; font-size: 15px; line-height: 1.2; font-weight: 700; }
+    .table-sub { margin-top: 5px; color: #777; font-size: 11px; }
+    footer {
+      max-width: 1700px; margin: 48px auto 0; padding: 22px 48px 30px;
+      border-top: 1px solid #ededed; color: #888; font-size: 12px;
+    }
+    .sr-only {
+      position: absolute !important; width: 1px !important; height: 1px !important;
+      padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+      clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important;
+    }
+
+    @media (max-width: 1180px) {
+      .catalog-shell { grid-template-columns: 240px minmax(0,1fr); gap: 28px; }
+      .grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px 12px; }
+      .type-tabs { gap: 26px; }
+      .type-tab { font-size: 22px; }
+    }
+    @media (max-width: 850px) {
+      .page-head { padding: 22px 26px 0; }
+      .catalog-shell { margin-top: 30px; padding: 0 26px; grid-template-columns: 205px minmax(0,1fr); gap: 22px; }
+      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 12px; }
+      .catalog-toolbar { flex-wrap: wrap; margin-bottom: 20px; }
+      .sort-control { flex-basis: 165px; }
+      .type-tabs { gap: 22px; }
+      .type-tab { font-size: 20px; }
+      footer { padding-inline: 26px; }
+    }
+    @media (max-width: 620px) {
+      .page-head { padding: 20px 18px 0; }
+      .page-head h1 { font-size: 30px; }
+      .catalog-shell { margin-top: 25px; padding: 0 18px; display: flex; flex-direction: column; gap: 26px; }
+      .catalog-main { order: 1; width: 100%; }
+      .sidebar { order: 2; width: 100%; padding-top: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 10px; }
+      .sidebar-button { min-height: 46px; align-self: end; }
+      .sidebar-meta { display: none; }
+      .catalog-toolbar { align-items: flex-start; gap: 12px; }
+      .type-tabs { flex: 1 1 100%; justify-content: flex-start; gap: 24px; }
+      .type-tab { padding-bottom: 12px; font-size: 21px; }
+      .sort-control { flex: 1 1 100%; max-width: 100%; }
+      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 10px; }
+      .title { font-size: 14px; }
+      .year { font-size: 12px; }
+      .chip { font-size: 9px; }
+      footer { margin-top: 32px; padding: 18px 18px 24px; }
+    }
+
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="/index.html">filin_cprt</a>
-      <div class="top-actions">
-        <a class="btn primary" href="/index.html">Главная</a>
-      </div>
-    </div>
+  <header class="page-head">
+    <h1>Оценки и просмотры</h1>
+    <a class="home-link" href="/index.html">Главная</a>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <p class="kicker">Личная картотека</p>
-      <h1>Мой <em>киноархив</em></h1>
-      <p class="lead">Каталог фильмов и сериалов из личной коллекции с оценками, жанрами и комментариями.</p>
-    </section>
+  <main class="catalog-shell">
+    <aside class="sidebar" aria-label="Фильтры каталога">
+      <div class="filter-block">
+        <label for="genreFilter">Жанры</label>
+        <select id="genreFilter" class="field-select">
+          <option value="all">Все жанры</option>
+        </select>
+      </div>
 
-    <section class="panel">
-      <div class="filters">
-        <div class="field">
-          <label for="typeFilter">Тип</label>
-          <select id="typeFilter">
-            <option value="all">Все</option>
-            <option value="movie">Фильмы</option>
-            <option value="tv">Сериалы</option>
-          </select>
-        </div>
+      <div class="filter-block">
+        <label for="viewFilter">Отображение</label>
+        <select id="viewFilter" class="field-select">
+          <option value="cards">Постеры</option>
+          <option value="table">Таблица</option>
+        </select>
+      </div>
 
-        <div class="field">
-          <label for="genreFilter">Жанр</label>
-          <select id="genreFilter">
-            <option value="all">Все жанры</option>
-          </select>
-        </div>
+      <button id="reloadBtn" class="sidebar-button" type="button">Обновить каталог</button>
 
-        <div class="field">
-          <label for="sortFilter">Сортировка</label>
-          <select id="sortFilter">
+      <div class="sidebar-meta">
+        В выбранной подборке
+        <strong id="countMeta">0 записей</strong>
+      </div>
+    </aside>
+
+    <section class="catalog-main" aria-label="Каталог фильмов и сериалов">
+      <div class="catalog-toolbar">
+        <nav class="type-tabs" aria-label="Тип контента">
+          <button class="type-tab active" type="button" data-type-tab="all" aria-pressed="true">Все</button>
+          <button class="type-tab" type="button" data-type-tab="movie" aria-pressed="false">Фильмы</button>
+          <button class="type-tab" type="button" data-type-tab="tv" aria-pressed="false">Сериалы</button>
+        </nav>
+
+        <div class="sort-control">
+          <label class="sr-only" for="sortFilter">Сортировка</label>
+          <select id="sortFilter" class="sort-select">
             <option value="created_desc">Сначала новые</option>
             <option value="created_asc">Сначала старые</option>
             <option value="rating_desc">Оценка: выше</option>
             <option value="rating_asc">Оценка: ниже</option>
           </select>
         </div>
-
-        <div class="field">
-          <label for="viewFilter">Отображение</label>
-          <select id="viewFilter">
-            <option value="cards">Карточки</option>
-            <option value="table">Таблица</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="reloadBtn">Данные</label>
-          <button id="reloadBtn" class="btn" type="button">Обновить</button>
-        </div>
       </div>
 
-      <div class="meta">
-        <span id="countMeta">Записей: 0</span>
-        <span id="viewMeta">Режим: карточки</span>
-      </div>
+      <select id="typeFilter" class="sr-only" aria-label="Тип контента">
+        <option value="all">Все</option>
+        <option value="movie">Фильмы</option>
+        <option value="tv">Сериалы</option>
+      </select>
+      <span id="viewMeta" class="sr-only">Режим: постеры</span>
+
+      <div id="loader" class="loader">Загрузка каталога...</div>
+      <div id="error" class="error" hidden></div>
+      <div id="results"></div>
     </section>
-
-    <div id="loader" class="loader">Загрузка каталога...</div>
-    <div id="error" class="error" hidden></div>
-    <div id="results"></div>
   </main>
 
-  <footer>
-    <div class="wrap">© 2026 filin_cprt</div>
-  </footer>
+  <footer>© 2026 filin_cprt</footer>
 
-  <script>
+  <script><script>
     const DEFAULT_API_BASE = 'https://irgvbrqwqpeqlokfkofw.supabase.co/functions/v1/api';
     const API_BASE = window.location.origin.includes('workers.dev') ? window.location.origin : DEFAULT_API_BASE;
     const TMDB_IMAGE = 'https://irgvbrqwqpeqlokfkofw.supabase.co/functions/v1/api/image/w500';
@@ -381,9 +600,8 @@
                 ${genres.map((name) => `<span class="chip">${escapeHtml(name)}</span>`).join('')}
               </div>
               <!-- FIX 2+3: звёзды через span-элементы, размер 16px у обоих -->
-              <div class="rating">
-                <span class="stars">${buildStars(filledStars)}</span>
-                <span class="rating-num">${rating.toFixed(1)}</span>
+              <div class="rating-badge ${rating >= 7 ? 'high' : 'low'}" aria-label="Оценка ${Number.isFinite(rating) ? rating.toFixed(1) : 'нет'} из 10">
+                <span aria-hidden="true">★</span><span>${Number.isFinite(rating) ? rating.toFixed(1) : '—'}</span>
               </div>
               <button class="comment-toggle${hasComment ? '' : ' empty'}" type="button" data-comment-toggle="${escapeHtml(title)}" data-has-comment="${hasComment ? '1' : '0'}"${hasComment ? '' : ' disabled'}>${commentButtonLabel}</button>
             </div>
@@ -483,9 +701,31 @@
         viewFilter.value = saved;
       }
       viewMeta.textContent = `Режим: ${viewFilter.value === 'table' ? 'таблица' : 'карточки'}`;
+      syncTypeTabs();
     }
 
-    typeFilter.addEventListener('change', loadCatalog);
+    function syncTypeTabs() {
+      document.querySelectorAll('[data-type-tab]').forEach((tab) => {
+        const active = tab.dataset.typeTab === typeFilter.value;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    typeFilter.addEventListener('change', () => {
+      syncTypeTabs();
+      loadCatalog();
+    });
+
+    document.querySelectorAll('[data-type-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const nextType = tab.dataset.typeTab;
+        if (typeFilter.value === nextType) return;
+        typeFilter.value = nextType;
+        syncTypeTabs();
+        loadCatalog();
+      });
+    });
     genreFilter.addEventListener('change', loadCatalog);
     sortFilter.addEventListener('change', loadCatalog);
 
