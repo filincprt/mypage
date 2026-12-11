@@ -366,6 +366,297 @@
       footer { margin-top: 32px; padding: 18px 18px 24px; }
     }
 
+  
+    /* Poster overlays */
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      background: #ededed;
+    }
+    .poster-wrap .poster {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+    .poster-wrap .rating-badge {
+      top: 9px;
+      left: 9px;
+    }
+    .poster-wrap .status-strip {
+      top: 9px;
+      right: 9px;
+    }
+    .poster-wrap .comment-toggle,
+    .poster-wrap .info-badge {
+      position: absolute;
+      z-index: 15;
+      bottom: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 50%;
+      background: rgba(0,0,0,.58);
+      color: #fff;
+      box-shadow: 0 2px 9px rgba(0,0,0,.2);
+      cursor: pointer;
+      transition: background .16s ease, transform .16s ease;
+    }
+    .poster-wrap .comment-toggle { left: 10px; }
+    .poster-wrap .info-badge { right: 10px; }
+    .poster-wrap .comment-toggle:hover,
+    .poster-wrap .info-badge:hover {
+      transform: translateY(-2px);
+      background: rgba(0,0,0,.78);
+    }
+    .poster-wrap .comment-toggle svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+    .comment-toggle::before,
+    .comment-toggle::after { content: none !important; }
+
+    /* Mobile control tray: the existing controls are moved here, not duplicated. */
+    .mobile-tray { display: none; }
+
+    @media (max-width: 620px) {
+      body { padding-bottom: 160px; }
+      .page-head { padding: 18px 16px 0; }
+      .page-head h1 { font-size: 27px; }
+      .home-link { font-size: 12px; }
+      .catalog-shell {
+        display: block;
+        margin-top: 18px;
+        padding: 0 16px 24px;
+      }
+      .sidebar { display: none !important; }
+      .catalog-main { width: 100%; }
+      .catalog-toolbar {
+        min-height: 0;
+        margin: 0 0 12px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .catalog-toolbar .sort-control {
+        flex: 0 1 190px;
+        width: min(190px, 100%);
+      }
+      .catalog-toolbar .sort-select {
+        height: 38px;
+        font-size: 13px;
+      }
+      .mobile-tray {
+        position: fixed;
+        z-index: 100;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+        gap: 7px 10px;
+        padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+        border-top: 1px solid #e6e6e6;
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 -5px 24px rgba(0,0,0,.08);
+        backdrop-filter: blur(14px);
+      }
+      .mobile-tray .type-tabs {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .mobile-tray .type-tab {
+        flex: 1 1 0;
+        justify-content: center;
+        align-items: center;
+        padding: 3px 2px 8px;
+        border-bottom-width: 3px;
+        font-size: 16px;
+        line-height: 1.2;
+        text-align: center;
+      }
+      .mobile-tray .filter-block {
+        min-width: 0;
+        display: grid;
+        gap: 4px;
+      }
+      .mobile-tray .filter-block label {
+        display: block;
+        color: #666;
+        font-size: 10px;
+        line-height: 1.1;
+        font-weight: 700;
+      }
+      .mobile-tray .field-select {
+        width: 100%;
+        height: 36px;
+        padding: 0 29px 0 9px;
+        border-radius: 8px;
+        background-position: right 10px center;
+        font-size: 12px;
+      }
+      .mobile-tray .sidebar-meta {
+        grid-column: 1;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        padding: 0;
+        color: #777;
+        font-size: 10px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .mobile-tray .sidebar-meta strong {
+        display: inline;
+        margin: 0;
+        color: #222;
+        font-size: 11px;
+      }
+      .mobile-tray .sidebar-button {
+        grid-column: 2;
+        width: 100%;
+        min-height: 28px;
+        align-self: center;
+        padding: 5px 8px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.2;
+      }
+
+      /* One poster card per viewport while swiping vertically. */
+      html:not(.catalog-table-mode) {
+        scroll-snap-type: y mandatory;
+        scroll-padding-top: 8px;
+        scroll-padding-bottom: 150px;
+      }
+      html.catalog-table-mode { scroll-snap-type: none; }
+      #results { min-width: 0; }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        gap: 0;
+        margin: 0;
+      }
+      .card {
+        display: grid;
+        grid-template-rows: minmax(0,1fr) auto;
+        align-content: stretch;
+        min-height: calc(100svh - 155px);
+        margin: 0;
+        padding: 0 0 12px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .poster-wrap {
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .poster-wrap .poster {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+        background: #f3f3f3;
+      }
+      .poster-wrap .rating-badge {
+        top: 10px;
+        left: 10px;
+        min-height: 30px;
+        font-size: 17px;
+      }
+      .poster-wrap .status-strip {
+        top: 10px;
+        right: 10px;
+        max-width: calc(100% - 88px);
+      }
+      .body { padding: 8px 0 0; gap: 3px; }
+      .title-row { gap: 3px; }
+      .title { font-size: 16px; line-height: 1.2; }
+      .year { font-size: 12px; }
+      .chips { gap: 4px; margin-top: 2px; }
+      .chip-type { font-size: 11px; }
+      .chip { font-size: 9px; }
+
+      /* Compact mobile table: poster, title and rating only. */
+      .table-wrap {
+        margin: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+      }
+      .table-wrap table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+      .table-wrap thead { display: none; }
+      .table-wrap tbody { display: block; width: 100%; }
+      .table-wrap tr {
+        display: grid;
+        grid-template-columns: 54px minmax(0,1fr) auto;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        min-height: 86px;
+        padding: 8px 2px;
+        border-bottom: 1px solid #ededed;
+      }
+      .table-wrap td {
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        font-size: 13px;
+      }
+      .table-wrap td:nth-child(3),
+      .table-wrap td:nth-child(4),
+      .table-wrap td:nth-child(6),
+      .table-wrap td:nth-child(7) { display: none; }
+      .table-wrap .table-poster {
+        width: 48px;
+        height: 72px;
+        border: 0;
+        border-radius: 5px;
+        object-fit: cover;
+      }
+      .table-wrap .table-title {
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        line-height: 1.25;
+      }
+      .table-wrap .table-sub { display: none; }
+      .table-wrap .table-rating {
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: #f1f1f1;
+        color: #222;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+      }
+      footer { margin-top: 24px; padding: 18px 16px 24px; }
+    }
+
   </style>
 </head>
 <body>
@@ -433,6 +724,8 @@
 
   <footer>© 2026 filin_cprt</footer>
 
+  <nav class="mobile-tray" id="mobileTray" aria-label="Управление каталогом на мобильном устройстве"></nav>
+
   <script>
     const DEFAULT_API_BASE = 'https://irgvbrqwqpeqlokfkofw.supabase.co/functions/v1/api';
     const API_BASE = window.location.origin.includes('workers.dev') ? window.location.origin : DEFAULT_API_BASE;
@@ -449,6 +742,42 @@
     const errorEl = document.getElementById('error');
     const countMeta = document.getElementById('countMeta');
     const viewMeta = document.getElementById('viewMeta');
+
+    const mobileTray = document.getElementById('mobileTray');
+    const mobileMedia = window.matchMedia('(max-width: 620px)');
+    const mobileTrayItems = [
+      document.querySelector('.type-tabs'),
+      ...document.querySelectorAll('.sidebar > .filter-block'),
+      document.querySelector('.sidebar-meta'),
+      reloadBtn
+    ].filter(Boolean).map((node) => {
+      const marker = document.createComment('mobile-tray-placeholder');
+      node.parentNode.insertBefore(marker, node);
+      return { node, marker };
+    });
+
+    function syncMobileTray() {
+      if (!mobileTray) return;
+      if (mobileMedia.matches) {
+        for (const item of mobileTrayItems) {
+          if (item.node.parentNode !== mobileTray) mobileTray.append(item.node);
+        }
+      } else {
+        for (const item of mobileTrayItems) {
+          if (item.marker.parentNode && item.node.parentNode !== item.marker.parentNode) {
+            item.marker.parentNode.insertBefore(item.node, item.marker);
+          }
+        }
+      }
+    }
+
+    syncMobileTray();
+    if (mobileMedia.addEventListener) {
+      mobileMedia.addEventListener('change', syncMobileTray);
+    } else if (mobileMedia.addListener) {
+      mobileMedia.addListener(syncMobileTray);
+    }
+
 
     const VIEW_KEY = 'catalog_view_mode';
     let currentItems = [];
@@ -574,9 +903,17 @@
 
         return `
           <article class="card">
-            <div class="status-strip ${statusKey}">${statusLabel}</div>
-            <button class="info-badge" type="button" aria-label="Подробнее">i</button>
-            <img class="poster" src="${posterUrl(item.poster_path)}" alt="Постер: ${escapeHtml(title)}" loading="lazy" />
+            <div class="poster-wrap">
+              <div class="status-strip ${statusKey}">${statusLabel}</div>
+              <div class="rating-badge ${rating >= 7 ? 'high' : 'low'}" aria-label="Оценка ${Number.isFinite(rating) ? rating.toFixed(1) : 'нет'} из 10">
+                <span aria-hidden="true">★</span><span>${Number.isFinite(rating) ? rating.toFixed(1) : '—'}</span>
+              </div>
+              <img class="poster" src="${posterUrl(item.poster_path)}" alt="Постер: ${escapeHtml(title)}" loading="lazy" />
+              ${hasComment ? `<button class="comment-toggle" type="button" data-comment-toggle="${escapeHtml(title)}" data-has-comment="1" aria-label="Показать комментарий" title="Комментарий">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm1 4v2h12V8zm0 4v2h8v-2z"/></svg>
+              </button>` : ''}
+              <button class="info-badge" type="button" aria-label="Подробнее" title="Подробнее">i</button>
+            </div>
             <div class="comment-layer" aria-hidden="true">
               <div class="comment-box">
                 <button class="comment-close" type="button" aria-label="Закрыть комментарий">×</button>
@@ -599,11 +936,7 @@
                 <span class="chip-type">${typeLabel}</span>
                 ${genres.map((name) => `<span class="chip">${escapeHtml(name)}</span>`).join('')}
               </div>
-              <!-- FIX 2+3: звёзды через span-элементы, размер 16px у обоих -->
-              <div class="rating-badge ${rating >= 7 ? 'high' : 'low'}" aria-label="Оценка ${Number.isFinite(rating) ? rating.toFixed(1) : 'нет'} из 10">
-                <span aria-hidden="true">★</span><span>${Number.isFinite(rating) ? rating.toFixed(1) : '—'}</span>
-              </div>
-              <button class="comment-toggle${hasComment ? '' : ' empty'}" type="button" data-comment-toggle="${escapeHtml(title)}" data-has-comment="${hasComment ? '1' : '0'}"${hasComment ? '' : ' disabled'}>${commentButtonLabel}</button>
+
             </div>
           </article>
         `;
@@ -634,7 +967,7 @@
             </td>
             <td>${escapeHtml(year)}</td>
             <td>${escapeHtml(genres)}</td>
-            <td>${rating}</td>
+            <td class="table-rating">${rating}</td>
             <td>${escapeHtml(item.comment || '')}</td>
             <td>${formatDate(item.created_at)}</td>
           </tr>
@@ -663,6 +996,7 @@
 
     function renderByView() {
       const mode = viewFilter.value;
+      document.documentElement.classList.toggle('catalog-table-mode', mode === 'table');
       viewMeta.textContent = `Режим: ${mode === 'table' ? 'таблица' : 'карточки'}`;
       if (mode === 'table') {
         renderTable(currentItems);
